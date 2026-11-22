@@ -120,12 +120,12 @@ def fetch_window(win_start, win_end):
 
 def extract_and_clean_conversations():
     today_dt = datetime.now(timezone.utc)
-    start_dt = today_dt - timedelta(days=LOOKBACK_DAYS)
-    end_date = today_dt.strftime("%Y-%m-%d")
-    start_date = start_dt.strftime("%Y-%m-%d")
+    # start_dt = today_dt - timedelta(days=LOOKBACK_DAYS)
+    # end_date = today_dt.strftime("%Y-%m-%d")
+    # start_date = start_dt.strftime("%Y-%m-%d")
 
-    #start_date = (today_dt - timedelta(days=60)).strftime('%Y-%m-%d')
-    #end_date = (today_dt - timedelta(days=100)).strftime('%Y-%m-%d')
+    start_date = (today_dt - timedelta(days=360)).strftime('%Y-%m-%d')
+    end_date = (today_dt - timedelta(days=61)).strftime('%Y-%m-%d')
 
     windows = build_windows(start_dt, today_dt, CHUNK_DAYS)
     print("==================================================")
