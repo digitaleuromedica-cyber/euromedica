@@ -124,6 +124,9 @@ def extract_and_clean_conversations():
     end_date = today_dt.strftime("%Y-%m-%d")
     start_date = start_dt.strftime("%Y-%m-%d")
 
+    #start_date = (today_dt - timedelta(days=60)).strftime('%Y-%m-%d')
+    #end_date = (today_dt - timedelta(days=100)).strftime('%Y-%m-%d')
+
     windows = build_windows(start_dt, today_dt, CHUNK_DAYS)
     print("==================================================")
     print(f"🔄 Penarikan data {start_date} s.d {end_date} | {len(windows)} window, {MAX_WORKERS} worker")
