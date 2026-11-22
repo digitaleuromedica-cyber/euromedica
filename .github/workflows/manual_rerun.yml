@@ -20,6 +20,7 @@ on:
           - 'etl_fact_transaction_esc_esl.py'
           - 'full_conversation_skin_slim.py'
           - 'etl_messages_cekat_ads_v2.py'
+          - 'cekat_campaigns.py'
           - 'Jalankan Semua Script Cekat AI'
 
 env:
@@ -100,3 +101,7 @@ jobs:
       - name: Jalankan Messages v2
         if: github.event.inputs.etl_script == 'etl_messages_cekat_ads_v2.py'
         run: python etl_messages_cekat_ads_v2.py
+
+      - name: Jalankan Cekat Campaigns
+        if: github.event.inputs.etl_script == 'cekat_campaigns.py'
+        run: python cekat_campaigns.py
