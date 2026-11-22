@@ -186,7 +186,7 @@ def upsert_to_production(client):
         WHERE id IN (SELECT id FROM `{STAGING_TABLE_ID}`);
 
         -- 2. Masukkan semua data baru/update dari staging ke tabel produksi
-        INSERT INTO `{PROD_TABLE_ID}`
+        INSERT INTO `{PROD_TABLE_ID}` ({cols})
         SELECT {cols} FROM `{STAGING_TABLE_ID}`;
 
         COMMIT TRANSACTION;
