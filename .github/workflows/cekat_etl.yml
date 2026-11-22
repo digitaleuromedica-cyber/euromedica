@@ -58,3 +58,7 @@ jobs:
       # 9. Jalankan ETL Cekat Kelima: Messages Cekat
       - name: Run Messages Cekat Script
         run: python etl_messages_cekat_ads_v2.py
+
+      # 10. Jalankan ETL Cekat Keenam: Cekat Campaign
+      - name: Run Cekat Campaigns Script
+        run: python cekat_campaigns.py
