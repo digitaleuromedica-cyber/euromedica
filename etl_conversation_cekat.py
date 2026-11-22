@@ -172,14 +172,24 @@ def load_to_staging(file_path, client):
 
 def upsert_to_production(client):
     """Menjalankan logika UPSERT murni berbasis ID ke tabel produksi"""
+
+    cols = """id, notes, labels, inbox_id, contact_id, created_at, inbox_name, resolved_at,
+              contact_name, last_message, stage_status, contact_phone, first_message,
+              handled_by_id, platform_type, resolved_by_id, additional_data,
+              handled_by_name, resolved_by_name, created_at_wib, contact_username, contact_platform_id"""
+    
     query = f"""
+        BEGIN TRANSACTION;
+        
         -- 1. Hapus data lama di tabel produksi yang ID-nya match dengan data baru/update di staging
         DELETE FROM `{PROD_TABLE_ID}`
         WHERE id IN (SELECT id FROM `{STAGING_TABLE_ID}`);
 
         -- 2. Masukkan semua data baru/update dari staging ke tabel produksi
         INSERT INTO `{PROD_TABLE_ID}`
-        SELECT id, notes, labels, inbox_id, contact_id, created_at, inbox_name, resolved_at, contact_name, last_message, stage_status, contact_phone, first_message, handled_by_id, platform_type, resolved_by_id, additional_data, handled_by_name, resolved_by_name, created_at_wib FROM `{STAGING_TABLE_ID}`;
+        SELECT {cols} FROM `{STAGING_TABLE_ID}`;
+
+        COMMIT TRANSACTION;
     """
     print(f"⏳ Menjalankan SQL UPSERT (Merge) ke tabel produksi {PROD_TABLE_ID}...")
     query_job = client.query(query)
