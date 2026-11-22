@@ -123,9 +123,12 @@ def extract_and_clean_conversations():
     # start_dt = today_dt - timedelta(days=LOOKBACK_DAYS)
     # end_date = today_dt.strftime("%Y-%m-%d")
     # start_date = start_dt.strftime("%Y-%m-%d")
+    windows = build_windows(start_dt, end_dt + timedelta(days=1), CHUNK_DAYS)
 
-    start_date = (today_dt - timedelta(days=360)).strftime('%Y-%m-%d')
-    end_date = (today_dt - timedelta(days=61)).strftime('%Y-%m-%d')
+    start_dt = today_dt - timedelta(days=360)
+    end_dt = today_dt - timedelta(days=61)
+    start_date = start_dt.strftime("%Y-%m-%d")
+    end_date = end_dt.strftime("%Y-%m-%d")
 
     windows = build_windows(start_date, today_dt, CHUNK_DAYS)
     print("==================================================")
@@ -217,7 +220,7 @@ def upsert_to_production(client):
         DELETE FROM `{PROD_TABLE_ID}`
         WHERE id IN (SELECT id FROM `{STAGING_TABLE_ID}`);
 
-        INSERT INTO `{PROD_TABLE_ID}`
+        INSERT INTO `{PROD_TABLE_ID}` ({cols})
         SELECT {cols} FROM `{STAGING_TABLE_ID}`;
 
         COMMIT TRANSACTION;
