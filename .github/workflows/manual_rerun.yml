@@ -105,3 +105,7 @@ jobs:
       - name: Jalankan Cekat Campaigns
         if: github.event.inputs.etl_script == 'cekat_campaigns.py'
         run: python cekat_campaigns.py
+
+      - name: Jalankan Conversation V2
+        if: github.event.inputs.etl_script == 'etl_conversation_cekat_v2.py'
+        run: python etl_conversation_cekat_v2.py
