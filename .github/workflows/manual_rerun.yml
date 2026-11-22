@@ -21,6 +21,7 @@ on:
           - 'full_conversation_skin_slim.py'
           - 'etl_messages_cekat_ads_v2.py'
           - 'cekat_campaigns.py'
+          - 'etl_conversation_cekat_v2.py'
           - 'Jalankan Semua Script Cekat AI'
 
 env:
