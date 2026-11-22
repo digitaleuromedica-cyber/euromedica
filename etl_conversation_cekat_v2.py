@@ -120,17 +120,15 @@ def fetch_window(win_start, win_end):
 
 def extract_and_clean_conversations():
     today_dt = datetime.now(timezone.utc)
-    # start_dt = today_dt - timedelta(days=LOOKBACK_DAYS)
-    # end_date = today_dt.strftime("%Y-%m-%d")
-    # start_date = start_dt.strftime("%Y-%m-%d")
-    windows = build_windows(start_dt, end_dt + timedelta(days=1), CHUNK_DAYS)
 
     start_dt = today_dt - timedelta(days=360)
     end_dt = today_dt - timedelta(days=61)
     start_date = start_dt.strftime("%Y-%m-%d")
     end_date = end_dt.strftime("%Y-%m-%d")
 
-    windows = build_windows(start_date, today_dt, CHUNK_DAYS)
+    # +1 day so the last day is fully covered; extra rows are removed by the date filter
+    windows = build_windows(start_dt, end_dt + timedelta(days=1), CHUNK_DAYS)
+
     print("==================================================")
     print(f"🔄 Penarikan data {start_date} s.d {end_date} | {len(windows)} window, {MAX_WORKERS} worker")
     print("==================================================")
