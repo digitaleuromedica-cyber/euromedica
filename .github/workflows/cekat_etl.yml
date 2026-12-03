@@ -65,4 +65,4 @@ jobs:
 
       # 11. Jalankan ETL Cekat Ketujuh: Boards Cekat SKIN SLIM old
       - name: Run Boards Tracker Script Old 
-        run: etl_boards_tracker_skin_slim_old.py
+        run: python etl_boards_tracker_skin_slim_old.py
