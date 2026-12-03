@@ -62,3 +62,7 @@ jobs:
       # 10. Jalankan ETL Cekat Keenam: Cekat Campaign
       - name: Run Cekat Campaigns Script
         run: python cekat_campaigns.py
+
+      # 11. Jalankan ETL Cekat Ketujuh: Boards Cekat SKIN SLIM old
+      - name: Run Boards Tracker Script Old 
+        run: etl_boards_tracker_skin_slim_old.py
