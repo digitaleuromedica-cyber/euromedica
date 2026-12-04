@@ -117,7 +117,7 @@ def extract_and_clean_cekat():
 
     df["note"] = df.apply(extract_note, axis=1)
 
-    # Fix campuran int/float/str/None pada kolom Phone sebelum to_parquet
+    # Fix inconsistencies int/float/str/None in Phone column before to_parquet
     if "Phone" in df.columns:
         df["Phone"] = df["Phone"].where(df["Phone"].notna(), None)
         df["Phone"] = df["Phone"].apply(lambda x: str(x) if x is not None else None)
@@ -188,8 +188,14 @@ def extract_and_clean_cekat():
         .reset_index()
     )
 
-    # --- F. Simpan Parquet lokal ---
+    # --- F. Save local parquet ---
     file_path = f"cekat_calendar_{execution_date}.parquet"
+
+    # convert Phone to string before go to parquet step 
+    df_final["Phone"] = df_final["Phone"].apply(
+        lambda x: None if pd.isna(x) else str(int(x)) if isinstance(x, (int, float)) else str(x)
+    )
+
     df_final.to_parquet(file_path, index=False)
     
     print(f"✅ Cleaned data saved: {len(df_final)} rows")
