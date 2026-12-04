@@ -179,7 +179,7 @@ def extract_and_clean_cekat():
     df_final = (
         df.groupby([
             'created_at', 'booking_date', 'Phone', 
-            'board_name', 'visit', 'conv_status', 'kode_qris', 'agent'
+            'board_name', 'visit', 'conv_status', 'kode_qris', 'agent', 'item_name'
         ], dropna=False)
         .agg({
             'collection': 'sum',
