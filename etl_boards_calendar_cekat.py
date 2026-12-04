@@ -117,6 +117,11 @@ def extract_and_clean_cekat():
 
     df["note"] = df.apply(extract_note, axis=1)
 
+    # Fix campuran int/float/str/None pada kolom Phone sebelum to_parquet
+    if "Phone" in df.columns:
+        df["Phone"] = df["Phone"].where(df["Phone"].notna(), None)
+        df["Phone"] = df["Phone"].apply(lambda x: str(x) if x is not None else None)
+
     # Convert dates
     df['created_at'] = pd.to_datetime(df['created_at'], errors='coerce').dt.date
     df['booking_date'] = pd.to_datetime(df['Date'], errors='coerce').dt.date
