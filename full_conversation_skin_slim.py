@@ -24,8 +24,8 @@ BASE_URL = "https://api.cekat.ai/api/messages"
 # START_DATE = (_now_wib - timedelta(days=2)).strftime("%Y-%m-%d")
 # END_DATE = _now_wib.strftime("%Y-%m-%d")
 
-START_DATE = "2026-05-05"
-END_DATE = "2026-05-06"
+START_DATE = "2026-05-07"
+END_DATE = "2026-05-08"
 
 
 PROJECT_ID = "euromedica-495509"
