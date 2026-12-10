@@ -50,7 +50,7 @@ def refresh_board_config():
         print(f"⚠️ Gagal ambil list boards, pakai BOARD_CONFIG hardcoded: {str(e)}")
 
 def fetch_single_page(board_id: str, board_name: str, page: int) -> Tuple[int, List[Dict], bool]:
-    url = f"{BASE_URL}/api/crm/boards/{board_id}/items?limit=1000&page={page}"
+    url = f"{BASE_URL}/api/crm/boards/{board_id}/items?limit=200&page={page}"
     
     for attempt in range(RETRY_ATTEMPTS):
         try:
