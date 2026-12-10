@@ -2,8 +2,8 @@ name: Cekat AI to BigQuery ETL
 
 on:
   schedule:
-    # Berjalan harian setiap jam 19:00 UTC (02:00 WIB)
-    - cron: '39 19 * * *'
+    # Berjalan harian setiap jam 23:06 UTC (06:06 WIB)
+    - cron: '6 23 * * *'
 
   # Supaya bisa di-klik manual untuk testing
   workflow_dispatch:
