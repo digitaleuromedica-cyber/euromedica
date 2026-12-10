@@ -2,9 +2,8 @@ name: Full Conversation SKIN SLIM to BigQuery ETL
 
 on:
   schedule:
-    # Berjalan harian jam 22:00 UTC (05:00 WIB)
-    # Dibedakan dari workflow utama (19:37 & 19:39 UTC) agar tidak membebani
-    - cron: '0 22 * * *'
+    # Berjalan harian setiap jam 23:06 UTC (06:06 WIB)
+    - cron: '55 23 * * *'
 
   workflow_dispatch:
 
