@@ -2,8 +2,8 @@ name: ERP to BigQuery ETL
 
 on:
   schedule:
-    # Berjalan setiap hari jam 19:00 UTC (02.00 WIB)
-    - cron: '37 19 * * *'
+    # Berjalan harian setiap jam 23:06 UTC (06:06 WIB)
+    - cron: '6 23 * * *'
 
   # Fitur opsional agar bisa dijalankan manual dari UI GitHub
   workflow_dispatch:
