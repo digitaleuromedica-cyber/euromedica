@@ -2,8 +2,8 @@ name: ERP Item-wise Sales ETL
 
 on:
   schedule:
-    # Setiap hari 20:30 UTC = 03:30 WIB (setelah operasional ERP)
-    - cron: '30 20 * * *'
+    # Berjalan harian setiap jam 23:07 UTC (06:07 WIB)
+    - cron: '7 23 * * *'
 
   workflow_dispatch:
     inputs:
