@@ -2,8 +2,8 @@ name: Customer Monthly Type ETL
 
 on:
   schedule:
-    # Setiap hari 20:30 UTC = 03:30 WIB
-    - cron: '30 20 * * *'
+    # Berjalan harian setiap jam 23:06 UTC (06:06 WIB)
+    - cron: '6 23 * * *'
 
   workflow_dispatch:
     inputs:
