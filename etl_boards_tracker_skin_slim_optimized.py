@@ -31,6 +31,24 @@ MAX_WORKERS_BOARDS = 2
 SLEEP_BETWEEN_REQUESTS = 0.1
 RETRY_ATTEMPTS = 3
 
+def refresh_board_config():
+    """Ambil board ID terbaru dari API berdasarkan nama board (hardcoded ID dipakai sebagai fallback)."""
+    try:
+        res = requests.get(f"{BASE_URL}/api/crm/boards", headers=HEADERS, timeout=30)
+        res.raise_for_status()
+        body = res.json()
+        boards_list = body.get("data", body) if isinstance(body, dict) else body
+
+        for board in boards_list:
+            name = board.get("name")
+            board_id = board.get("id")
+            if name in TARGET_BOARDS and board_id:
+                if BOARD_CONFIG.get(name) != board_id:
+                    print(f"🔄 Board ID '{name}' berubah: {BOARD_CONFIG.get(name)} -> {board_id}")
+                BOARD_CONFIG[name] = board_id
+    except Exception as e:
+        print(f"⚠️ Gagal ambil list boards, pakai BOARD_CONFIG hardcoded: {str(e)}")
+
 def fetch_single_page(board_id: str, board_name: str, page: int) -> Tuple[int, List[Dict], bool]:
     url = f"{BASE_URL}/api/crm/boards/{board_id}/items?limit=1000&page={page}"
     
@@ -39,7 +57,7 @@ def fetch_single_page(board_id: str, board_name: str, page: int) -> Tuple[int, L
             response = requests.get(url, headers=HEADERS, timeout=30)
             
             if response.status_code != 200:
-                print(f"❌ Error pada {board_name} page {page} (attempt {attempt+1}): {response.status_code}")
+                print(f"❌ Error pada {board_name} page {page} (attempt {attempt+1}): {response.status_code} - {response.text[:300]}")
                 if attempt < RETRY_ATTEMPTS - 1:
                     time.sleep(2 ** attempt)
                     continue
@@ -128,6 +146,8 @@ def fetch_board_parallel(board_name: str, board_id: str) -> List[Dict]:
 
 def extract_cekat_raw() -> Optional[str]:
     execution_date = datetime.now(timezone.utc).strftime('%Y%m%d')
+    
+    refresh_board_config()
     
     print(f"🚀 Memulai extraction paralel untuk {len(TARGET_BOARDS)} boards...")
     start_time = time.time()
