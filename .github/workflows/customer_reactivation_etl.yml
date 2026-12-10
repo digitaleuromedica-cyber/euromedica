@@ -2,8 +2,8 @@ name: Customer Reactivation ETL
 
 on:
   schedule:
-    # 03:45 WIB = 20:45 UTC
-    - cron: '45 20 * * *'
+    # Berjalan harian setiap jam 23:06 UTC (06:06 WIB)
+    - cron: '6 23 * * *'
 
   workflow_dispatch:
 
