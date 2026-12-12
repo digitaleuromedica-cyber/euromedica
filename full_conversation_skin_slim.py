@@ -427,8 +427,8 @@ WIB_TZ = timezone(timedelta(hours=7))
 #   contoh: BACKFILL_START=2026-01-01 BACKFILL_END=2026-04-30
 #   Script otomatis memecah rentang jadi potongan CHUNK_DAYS hari.
 # ---------------------------------------------------------
-BACKFILL_START = '2026-05-13'
-BACKFILL_END = '2026-05-31'
+BACKFILL_START = '2026-01-01'
+BACKFILL_END = '2026-04-30'
 CHUNK_DAYS = 2
 # True  = end_date di API Cekat bersifat inklusif (data tanggal end ikut ditarik)
 # False = eksklusif; script akan mengirim end_date + 1 hari
