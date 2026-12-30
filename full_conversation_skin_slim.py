@@ -1,4 +1,3 @@
-
 from datetime import datetime, timedelta, timezone
 import json
 import os
@@ -36,6 +35,8 @@ PROD_TABLE_ID = (
 )
 
 LIMIT_PER_PAGE = 300
+MAX_RETRIES_PER_PAGE = 4
+RETRY_STATUS_CODES = (429, 500, 502, 503, 504, 520, 521, 522, 523, 524)
 
 COLUMNS = [
     "id",
@@ -105,16 +106,37 @@ def fetch_messages():
             }
 
             try:
-                response = session.get(
-                    BASE_URL,
-                    headers=headers,
-                    params=params,
-                    timeout=120
-                )
+                for attempt in range(1, MAX_RETRIES_PER_PAGE + 1):
+                    try:
+                        response = session.get(
+                            BASE_URL,
+                            headers=headers,
+                            params=params,
+                            timeout=120
+                        )
+                        response.raise_for_status()
+                        res_json = response.json()
+                        break
+                    except (requests.Timeout, requests.ConnectionError) as e:
+                        if attempt == MAX_RETRIES_PER_PAGE:
+                            raise
+                        wait = 2 ** attempt
+                        print(
+                            f"   ⏳ Page {current_page} timeout/koneksi "
+                            f"(percobaan {attempt}): {e}. Retry {wait}s..."
+                        )
+                        time.sleep(wait)
+                    except requests.HTTPError as e:
+                        status = e.response.status_code if e.response is not None else None
+                        if attempt == MAX_RETRIES_PER_PAGE or status not in RETRY_STATUS_CODES:
+                            raise
+                        wait = 2 ** attempt
+                        print(
+                            f"   ⏳ Page {current_page} HTTP {status} "
+                            f"(percobaan {attempt}). Retry {wait}s..."
+                        )
+                        time.sleep(wait)
 
-                response.raise_for_status()
-
-                res_json = response.json()
                 items = res_json.get("data", [])
 
                 if not isinstance(items, list):
