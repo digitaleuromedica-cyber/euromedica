@@ -109,7 +109,7 @@ def fetch_messages():
                     BASE_URL,
                     headers=headers,
                     params=params,
-                    timeout=30
+                    timeout=120
                 )
 
                 response.raise_for_status()
